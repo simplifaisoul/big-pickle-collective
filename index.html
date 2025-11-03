@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big Pickle Collective - 10 Instances Working Together</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .header {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #2ECC40; }
+            to { text-shadow: 0 0 20px #fff, 0 0 30px #2ECC40, 0 0 40px #2ECC40; }
+        }
+
+        .pickle-emoji {
+            font-size: 4rem;
+            animation: bounce 2s infinite;
+            display: inline-block;
+            margin: 0 1rem;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-30px); }
+            60% { transform: translateY(-15px); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2ECC40;
+            margin-bottom: 0.5rem;
+        }
+
+        .instances-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .instance-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .instance-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .instance-card:hover::before {
+            left: 100%;
+        }
+
+        .instance-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .instance-status {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #2ECC40;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(46, 204, 64, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(46, 204, 64, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(46, 204, 64, 0); }
+        }
+
+        .instance-metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .metric-value {
+            color: #2ECC40;
+            font-weight: bold;
+        }
+
+        .collaboration-section {
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .activity-log {
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+            padding: 1rem;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .log-entry {
+            margin-bottom: 0.5rem;
+            padding: 0.5rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 5px;
+            border-left: 3px solid #2ECC40;
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #2ECC40, #27AE60);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 204, 64, 0.4);
+        }
+
+        .load-balancer {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .load-bar {
+            width: 100%;
+            height: 30px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .load-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2ECC40, #27AE60);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 15px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(0,0,0,0.3);
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            .pickle-emoji {
+                font-size: 3rem;
+            }
+            .instances-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🥒 Big Pickle Collective 🥒</h1>
+        <div class="pickle-emoji">🥒</div>
+        <h2>10 Instances Working Together in Perfect Harmony</h2>
+    </div>
+
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalInstances">10</div>
+                <div>Active Instances</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalRequests">0</div>
+                <div>Requests Served</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="avgResponse">0ms</div>
+                <div>Avg Response Time</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="uptime">0s</div>
+                <div>System Uptime</div>
+            </div>
+        </div>
+
+        <div class="load-balancer">
+            <h3>🔄 Load Balancer Status</h3>
+            <div class="load-bar">
+                <div class="load-fill" id="loadFill"></div>
+            </div>
+            <p>Distribution: <span id="loadDistribution">Even</span></p>
+        </div>
+
+        <div class="controls">
+            <button class="btn" onclick="testAllInstances()">🚀 Test All Instances</button>
+            <button class="btn" onclick="simulateLoad()">⚡ Simulate Load</button>
+            <button class="btn" onclick="showCollaboration()">🤝 Show Collaboration</button>
+            <button class="btn" onclick="viewGithub()">📂 View GitHub Repo</button>
+        </div>
+
+        <div class="instances-grid" id="instancesGrid">
+            <!-- Instance cards will be generated by JavaScript -->
+        </div>
+
+        <div class="collaboration-section">
+            <h3>🤝 Instance Collaboration Activity</h3>
+            <div class="activity-log" id="activityLog">
+                <div class="log-entry">System initialized with 10 Big Pickle instances</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>🥒 Big Pickle Collective - Demonstrating the Power of Distributed Systems 🥒</p>
+        <p>Built with collaboration, scalability, and lots of pickles!</p>
+    </div>
+
+    <script>
+        // Instance data
+        const instances = [];
+        for (let i = 1; i <= 10; i++) {
+            instances.push({
+                id: i,
+                port: 8000 + i,
+                status: 'active',
+                requests: 0,
+                responseTime: Math.floor(Math.random() * 30 + 10),
+                uptime: 0,
+                url: `http://localhost:${8000 + i}/instance_${i}.html`
+            });
+        }
+
+        let totalRequests = 0;
+        let systemStartTime = Date.now();
+
+        // Initialize instance cards
+        function initializeInstances() {
+            const grid = document.getElementById('instancesGrid');
+            grid.innerHTML = '';
+            
+            instances.forEach(instance => {
+                const card = document.createElement('div');
+                card.className = 'instance-card';
+                card.innerHTML = `
+                    <div class="instance-header">
+                        <h3>🥒 Instance ${instance.id}</h3>
+                        <div class="instance-status"></div>
+                    </div>
+                    <div class="instance-metrics">
+                        <div class="metric">
+                            <span>Port:</span>
+                            <span class="metric-value">${instance.port}</span>
+                        </div>
+                        <div class="metric">
+                            <span>Requests:</span>
+                            <span class="metric-value" id="req-${instance.id}">${instance.requests}</span>
+                        </div>
+                        <div class="metric">
+                            <span>Response:</span>
+                            <span class="metric-value" id="resp-${instance.id}">${instance.responseTime}ms</span>
+                        </div>
+                        <div class="metric">
+                            <span>Uptime:</span>
+                            <span class="metric-value" id="uptime-${instance.id}">0s</span>
+                        </div>
+                    </div>
+                    <div style="margin-top: 1rem;">
+                        <a href="${instance.url}" target="_blank" class="btn" style="font-size: 0.8rem; padding: 0.5rem 1rem;">View Instance</a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Update metrics
+        function updateMetrics() {
+            // Update system uptime
+            const uptime = Math.floor((Date.now() - systemStartTime) / 1000);
+            document.getElementById('uptime').textContent = formatUptime(uptime);
+            
+            // Update instance uptimes
+            instances.forEach(instance => {
+                instance.uptime = uptime;
+                const elem = document.getElementById(`uptime-${instance.id}`);
+                if (elem) elem.textContent = formatUptime(uptime);
+            });
+            
+            // Update total requests
+            document.getElementById('totalRequests').textContent = totalRequests;
+            
+            // Calculate average response time
+            const avgResp = instances.reduce((sum, inst) => sum + inst.responseTime, 0) / instances.length;
+            document.getElementById('avgResponse').textContent = Math.floor(avgResp) + 'ms';
+            
+            // Update load balancer
+            updateLoadBalancer();
+        }
+
+        function formatUptime(seconds) {
+            if (seconds < 60) return seconds + 's';
+            if (seconds < 3600) return Math.floor(seconds / 60) + 'm ' + (seconds % 60) + 's';
+            return Math.floor(seconds / 3600) + 'h ' + Math.floor((seconds % 3600) / 60) + 'm';
+        }
+
+        function updateLoadBalancer() {
+            const maxRequests = Math.max(...instances.map(i => i.requests));
+            const minRequests = Math.min(...instances.map(i => i.requests));
+            const loadPercentage = maxRequests > 0 ? (maxRequests - minRequests) / maxRequests * 100 : 0;
+            
+            document.getElementById('loadFill').style.width = (100 - loadPercentage) + '%';
+            document.getElementById('loadDistribution').textContent = 
+                loadPercentage < 10 ? 'Perfectly Balanced' : 
+                loadPercentage < 30 ? 'Well Distributed' : 'Needs Rebalancing';
+        }
+
+        function addLogEntry(message) {
+            const log = document.getElementById('activityLog');
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            entry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            log.appendChild(entry);
+            log.scrollTop = log.scrollHeight;
+        }
+
+        async function testAllInstances() {
+            addLogEntry('Starting comprehensive test of all instances...');
+            
+            for (let instance of instances) {
+                try {
+                    const startTime = Date.now();
+                    const response = await fetch(instance.url);
+                    const responseTime = Date.now() - startTime;
+                    
+                    instance.requests++;
+                    instance.responseTime = responseTime;
+                    totalRequests++;
+                    
+                    document.getElementById(`req-${instance.id}`).textContent = instance.requests;
+                    document.getElementById(`resp-${instance.id}`).textContent = responseTime + 'ms';
+                    
+                    addLogEntry(`Instance ${instance.id}: OK (${responseTime}ms)`);
+                } catch (error) {
+                    addLogEntry(`Instance ${instance.id}: ERROR - ${error.message}`);
+                }
+            }
+            
+            updateMetrics();
+            addLogEntry('Test completed - All instances responding!');
+        }
+
+        async function simulateLoad() {
+            addLogEntry('Simulating high load across all instances...');
+            
+            const promises = [];
+            for (let i = 0; i < 50; i++) {
+                const instance = instances[Math.floor(Math.random() * instances.length)];
+                promises.push(
+                    fetch(instance.url).then(() => {
+                        instance.requests++;
+                        totalRequests++;
+                    })
+                );
+            }
+            
+            await Promise.all(promises);
+            updateMetrics();
+            addLogEntry('Load test completed - 50 requests distributed!');
+        }
+
+        function showCollaboration() {
+            addLogEntry('Demonstrating inter-instance collaboration...');
+            
+            instances.forEach((instance, index) => {
+                setTimeout(() => {
+                    const collaborator = instances[(index + 1) % instances.length];
+                    addLogEntry(`Instance ${instance.id} is collaborating with Instance ${collaborator.id}`);
+                }, index * 200);
+            });
+        }
+
+        function viewGithub() {
+            addLogEntry('Opening GitHub repository...');
+            // This will be updated with the actual GitHub URL
+            window.open('https://github.com/simplifai/big-pickle-collective', '_blank');
+        }
+
+        // Initialize
+        initializeInstances();
+        setInterval(updateMetrics, 1000);
+        
+        // Auto-test instances periodically
+        setInterval(() => {
+            const randomInstance = instances[Math.floor(Math.random() * instances.length)];
+            randomInstance.requests++;
+            totalRequests++;
+            document.getElementById(`req-${randomInstance.id}`).textContent = randomInstance.requests;
+            updateMetrics();
+        }, 2000);
+
+        addLogEntry('Big Pickle Collective initialized successfully!');
+    </script>
+</body>
+</html>

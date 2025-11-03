@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Big Pickle Instance 9</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background: linear-gradient(135deg, #2ECC40, #FF851B);
+            color: white;
+            text-align: center;
+            padding: 50px;
+        }
+        .pickle {
+            font-size: 100px;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-30px); }
+            60% { transform: translateY(-15px); }
+        }
+        .stats {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 600px;
+        }
+    </style>
+</head>
+<body>
+    <div class="pickle">🥒</div>
+    <h1>Big Pickle Instance #9</h1>
+    <div class="stats">
+        <h2>Instance Details</h2>
+        <p><strong>Instance ID:</strong> 9</p>
+        <p><strong>Port:</strong> 8009</p>
+        <p><strong>Status:</strong> 🟢 Running</p>
+        <p><strong>Response Time:</strong> <span id="response-time">Calculating...</span></p>
+        <p><strong>Uptime:</strong> <span id="uptime">0s</span></p>
+    </div>
+    
+    <script>
+        // Simulate response time
+        document.getElementById('response-time').textContent = 
+            Math.floor(Math.random() * 50 + 10) + 'ms';
+        
+        // Uptime counter
+        let seconds = 0;
+        setInterval(() => {
+            seconds++;
+            document.getElementById('uptime').textContent = seconds + 's';
+        }, 1000);
+        
+        // Add some interactivity
+        document.querySelector('.pickle').addEventListener('click', function() {
+            this.style.transform = 'rotate(360deg)';
+            setTimeout(() => {
+                this.style.transform = 'rotate(0deg)';
+            }, 500);
+        });
+    </script>
+</body>
+</html>
